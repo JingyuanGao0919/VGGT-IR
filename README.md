@@ -1,44 +1,44 @@
 # VGGT-IR
 
-VGGT-IR 是面向热红外（TIR）场景的多视角前馈初始化器。它以 TIR 图像为主输入，使用 DINOv3 提取图像特征，通过交替注意力聚合跨视角信息，估计相机内外参、深度和初始场景几何。配准到 TIR 坐标系的 RGB 图像可提供辅助特征。预测的相机与三维点经光束法平差（BA）精化后可用于高斯泼溅初始化。
+VGGT-IR estimates camera poses, intrinsics, and scene geometry from multi-view thermal infrared (TIR) images. It extracts image features with DINOv3 and combines information across views through alternating attention. Registered RGB images can provide additional features. Bundle adjustment (BA) refines the predicted cameras and 3D points for Gaussian splatting.
 
-## 下载
+## Downloads
 
-- **VGGT-IR 模型权重**用于新场景推理。下载后放入 `weights/vggtir.pt`。[下载权重](https://huggingface.co/jyGao0919/VGGT-IR/resolve/main/weights/vggtir.pt?download=true)
-- **TI-NSD 预置初始化**可按需下载。在项目根目录执行 `tar -xzf tinsd-initializations.tar.gz`，即可在 `tinsd/<场景>/sparse/0/` 下读取相机和点云。原始图像由数据集作者提供。[TI-NSD 官方项目](https://github.com/mzzcdf/Thermal3DGS)
+- **Model weights.** Save the checkpoint as `weights/vggtir.pt` to run inference on your own images. [Download weights](https://huggingface.co/jyGao0919/VGGT-IR/resolve/main/weights/vggtir.pt?download=true)
+- **TI-NSD initializations (optional).** Extract `tinsd-initializations.tar.gz` from the repository root with `tar -xzf tinsd-initializations.tar.gz`. Each scene's cameras and point cloud are in `tinsd/<scene>/sparse/0/`. The original images are available from the dataset authors. [TI-NSD project](https://github.com/mzzcdf/Thermal3DGS)
 
-## 推理
+## Inference
 
-使用 Python 3.10 或更新版本，在本目录下运行。将同一台 TIR 相机拍摄的同尺寸、去畸变 8 位图像放入 `data/ir/`，图像按文件名中的数字排序。脚本默认加载 `weights/vggtir.pt`。
+Use Python 3.10 or later and run the commands below from the repository root. Place undistorted 8-bit TIR images from the same camera in `data/ir/`. Use images of the same resolution. The script sorts filenames in natural numeric order.
 
 ```bash
 python -m pip install -r requirements.txt
 python infer.py --ir data/ir --out runs/pred
 ```
 
-使用 RGB 辅助时，将配准后的 RGB 图像放入 `data/rgb/`。对应的 RGB 与 TIR 图像须尺寸一致、文件主名相同。RGB 可以只覆盖部分图像。
+To use RGB assistance, place the registered RGB images in `data/rgb/`. Match the filename stem and resolution of each corresponding TIR image. RGB images may be supplied for a subset of views.
 
 ```bash
 python infer.py --ir data/ir --rgb data/rgb --out runs/pred_rgb
 ```
 
-`cameras.npz` 中的 `w2c` 为世界到相机的变换，`K_original` 为 TIR 原图内参。`depth.npy` 和 `confidence.npy` 分别保存相对尺度的光轴深度与逐像素置信度。`--pointmap` 另存 `points.npy`，其坐标系以首幅 TIR 图像的相机为原点。可用 `--device cuda:1` 或 `--device cpu` 指定推理设备。
+In `cameras.npz`, `w2c` contains the world-to-camera transforms and `K_original` contains intrinsics at the original TIR resolution. `depth.npy` stores relative-scale optical-axis depth and `confidence.npy` stores per-pixel confidence. Add `--pointmap` to save dense 3D coordinates in `points.npy`, expressed in the first TIR camera's coordinate system. Use `--device` to select a device such as `cuda:1` or `cpu`.
 
-## BA、COLMAP 与 3DGS 初始化
+## Bundle adjustment and export for Gaussian splatting
 
-BA 从预测的相机和深度反投影点出发，利用原图上的跨视角观测精化位姿、共享内参和三维点。导出时保留 BA 轨迹点，以这些点校准局部预测深度，再融合通过多视图光度一致性与往返投影检验的表面点。
+BA starts from the predicted cameras and points back-projected from depth. It refines camera poses, shared intrinsics, and 3D points using observations across the original images. The exporter keeps the refined track points, uses them to calibrate local depth, and fuses surface samples supported by photometric and round-trip projection checks.
 
 ```bash
 python export.py build --ir data/ir --pred runs/pred --out runs/scene
 ```
 
-使用 RGB 辅助预测时，将 `--pred` 改为 `runs/pred_rgb`。COLMAP 可直接打开 `runs/scene/sparse/0/` 读取相机内参、位姿和点云。为 3DGS 类方法初始化时，从该稀疏模型读取相机，用 `points3D.ply` 中的坐标和灰度初始化高斯中心与颜色，图像使用 `runs/scene/images/` 中的 TIR 原图。
+For RGB-assisted predictions, use `--pred runs/pred_rgb`. Open `runs/scene/sparse/0/` in COLMAP to inspect the reconstruction. For Gaussian splatting, load the cameras from this sparse model, use `points3D.ply` for the initial Gaussian centers and grayscale colors, and read the original TIR images from `runs/scene/images/`.
 
-## 致谢与引用
+## Acknowledgments and citations
 
-感谢 VGGT、MapAnything 和 DINOv3 的作者公开论文与实现。[VGGT](https://openaccess.thecvf.com/content/CVPR2025/html/Wang_VGGT_Visual_Geometry_Grounded_Transformer_CVPR_2025_paper.html) · [MapAnything](https://map-anything.github.io/) · [DINOv3](https://arxiv.org/abs/2508.10104)
+We thank the authors of VGGT, MapAnything, and DINOv3 for sharing their work. [VGGT](https://openaccess.thecvf.com/content/CVPR2025/html/Wang_VGGT_Visual_Geometry_Grounded_Transformer_CVPR_2025_paper.html) · [MapAnything](https://map-anything.github.io/) · [DINOv3](https://arxiv.org/abs/2508.10104)
 
-TI-NSD 引用首次发布该数据集的 ECCV 2024 论文，PhysIR-Splat 引用 CVPR 2026 论文。[TI-NSD 原始论文](https://arxiv.org/abs/2409.08042) · [PhysIR-Splat](https://openaccess.thecvf.com/content/CVPR2026/html/Gao_PhysIR-Splat_Physically_Consistent_Thermal_Infrared_Radiative_Transfer_in_3D_Gaussian_CVPR_2026_paper.html)
+For TI-NSD, cite the ECCV 2024 paper that introduced the dataset. For PhysIR-Splat, cite the CVPR 2026 paper. [TI-NSD paper](https://arxiv.org/abs/2409.08042) · [PhysIR-Splat paper](https://openaccess.thecvf.com/content/CVPR2026/html/Gao_PhysIR-Splat_Physically_Consistent_Thermal_Infrared_Radiative_Transfer_in_3D_Gaussian_CVPR_2026_paper.html)
 
 <details>
 <summary>BibTeX</summary>
