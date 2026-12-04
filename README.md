@@ -5,7 +5,7 @@ VGGT-IR estimates camera poses, intrinsics, and scene geometry from multi-view t
 ## Downloads
 
 - **Model weights.** Save the checkpoint as `weights/vggtir.pt` to run inference on your own images. [Download weights](https://huggingface.co/jyGao0919/VGGT-IR/resolve/main/weights/vggtir.pt?download=true)
-- **TI-NSD initializations (optional).** Extract `tinsd-initializations.tar.gz` from the repository root with `tar -xzf tinsd-initializations.tar.gz`. Each scene's cameras and point cloud are in `tinsd/<scene>/sparse/0/`. The original images are available from the dataset authors. [TI-NSD project](https://github.com/mzzcdf/Thermal3DGS)
+- **TI-NSD initializations (optional).** Extract `tinsd-initializations.tar.gz` from the repository root with `tar -xzf tinsd-initializations.tar.gz`. Each scene's cameras and point cloud are in `tinsd/<scene>/sparse/0/`. The original images are available from the dataset authors. [Download initializations](https://github.com/JingyuanGao0919/VGGT-IR/releases/download/v1.0/tinsd-initializations.tar.gz) · [TI-NSD project](https://github.com/mzzcdf/Thermal3DGS)
 
 ## Inference
 
