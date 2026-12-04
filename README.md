@@ -34,14 +34,22 @@ python export.py build --ir data/ir --pred runs/pred --out runs/scene
 
 For RGB-assisted predictions, use `--pred runs/pred_rgb`. Open `runs/scene/sparse/0/` in COLMAP to inspect the reconstruction. For Gaussian splatting, load the cameras from this sparse model, use `points3D.ply` for the initial Gaussian centers and grayscale colors, and read the original TIR images from `runs/scene/images/`.
 
-## Acknowledgments and citations
+## Acknowledgements
 
-We thank the authors of VGGT, MapAnything, and DINOv3 for sharing their work. [VGGT](https://openaccess.thecvf.com/content/CVPR2025/html/Wang_VGGT_Visual_Geometry_Grounded_Transformer_CVPR_2025_paper.html) · [MapAnything](https://map-anything.github.io/) · [DINOv3](https://openreview.net/forum?id=2NlGyqNjns)
+We thank the authors of VGGT, MapAnything, and DINOv3 for sharing their work.
 
-For TI-NSD, cite the ECCV 2024 paper that introduced the dataset. For PhysIR-Splat, cite the CVPR 2026 paper. [TI-NSD paper](https://doi.org/10.1007/978-3-031-73383-3_15) · [PhysIR-Splat paper](https://openaccess.thecvf.com/content/CVPR2026/html/Gao_PhysIR-Splat_Physically_Consistent_Thermal_Infrared_Radiative_Transfer_in_3D_Gaussian_CVPR_2026_paper.html)
+## References
+
+[1] J. Wang, M. Chen, N. Karaev, A. Vedaldi, C. Rupprecht, and D. Novotny, “VGGT: Visual Geometry Grounded Transformer,” in *Proc. IEEE/CVF Conf. Computer Vision and Pattern Recognition (CVPR)*, 2025, pp. 5294–5306. [Paper](https://openaccess.thecvf.com/content/CVPR2025/html/Wang_VGGT_Visual_Geometry_Grounded_Transformer_CVPR_2025_paper.html)
+
+[2] N. Keetha et al., “MapAnything: Universal Feed-Forward Metric 3D Reconstruction,” in *Proc. Int. Conf. 3D Vision (3DV)*, 2026, pp. 499–509. [Paper](https://doi.org/10.1109/3DV69130.2026.00054)
+
+[3] O. Siméoni et al., “DINOv3,” *Transactions on Machine Learning Research*, 2026. [Paper](https://openreview.net/forum?id=2NlGyqNjns)
+
+[4] Q. Chen, S. Shu, and X. Bai, “Thermal3D-GS: Physics-Induced 3D Gaussians for Thermal Infrared Novel-View Synthesis,” in *Proc. European Conf. Computer Vision (ECCV)*, 2024, pp. 253–269. [TI-NSD paper](https://doi.org/10.1007/978-3-031-73383-3_15)
 
 <details>
-<summary>BibTeX</summary>
+<summary>BibTeX for references [1]–[4]</summary>
 
 ```bibtex
 @inproceedings{wang2025vggt,
@@ -87,8 +95,18 @@ For TI-NSD, cite the ECCV 2024 paper that introduced the dataset. For PhysIR-Spl
   publisher = {Springer Nature Switzerland},
   year      = {2024}
 }
+```
 
-@inproceedings{gao2026physirsplat,
+</details>
+
+## Paper Reference
+
+If you use VGGT-IR, please cite the PhysIR-Splat paper.
+
+[5] J. Gao, Y. Hu, F. Gao, and M. Zhang, “PhysIR-Splat: Physically Consistent Thermal Infrared Radiative Transfer in 3D Gaussian Splatting,” in *Proc. IEEE/CVF Conf. Computer Vision and Pattern Recognition (CVPR)*, 2026, pp. 11818–11828. [Paper](https://openaccess.thecvf.com/content/CVPR2026/html/Gao_PhysIR-Splat_Physically_Consistent_Thermal_Infrared_Radiative_Transfer_in_3D_Gaussian_CVPR_2026_paper.html)
+
+```bibtex
+@inproceedings{gao2026physir,
   author    = {Gao, Jingyuan and Hu, Yumeng and Gao, Fei and Zhang, Mingjin},
   title     = {{PhysIR-Splat}: Physically Consistent Thermal Infrared Radiative Transfer in {3D} Gaussian Splatting},
   booktitle = {Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition},
@@ -96,5 +114,3 @@ For TI-NSD, cite the ECCV 2024 paper that introduced the dataset. For PhysIR-Spl
   year      = {2026}
 }
 ```
-
-</details>
