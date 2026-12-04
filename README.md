@@ -36,17 +36,17 @@ For RGB-assisted predictions, use `--pred runs/pred_rgb`. Open `runs/scene/spars
 
 ## Acknowledgments and citations
 
-We thank the authors of VGGT, MapAnything, and DINOv3 for sharing their work. [VGGT](https://openaccess.thecvf.com/content/CVPR2025/html/Wang_VGGT_Visual_Geometry_Grounded_Transformer_CVPR_2025_paper.html) · [MapAnything](https://map-anything.github.io/) · [DINOv3](https://arxiv.org/abs/2508.10104)
+We thank the authors of VGGT, MapAnything, and DINOv3 for sharing their work. [VGGT](https://openaccess.thecvf.com/content/CVPR2025/html/Wang_VGGT_Visual_Geometry_Grounded_Transformer_CVPR_2025_paper.html) · [MapAnything](https://map-anything.github.io/) · [DINOv3](https://openreview.net/forum?id=2NlGyqNjns)
 
-For TI-NSD, cite the ECCV 2024 paper that introduced the dataset. For PhysIR-Splat, cite the CVPR 2026 paper. [TI-NSD paper](https://arxiv.org/abs/2409.08042) · [PhysIR-Splat paper](https://openaccess.thecvf.com/content/CVPR2026/html/Gao_PhysIR-Splat_Physically_Consistent_Thermal_Infrared_Radiative_Transfer_in_3D_Gaussian_CVPR_2026_paper.html)
+For TI-NSD, cite the ECCV 2024 paper that introduced the dataset. For PhysIR-Splat, cite the CVPR 2026 paper. [TI-NSD paper](https://doi.org/10.1007/978-3-031-73383-3_15) · [PhysIR-Splat paper](https://openaccess.thecvf.com/content/CVPR2026/html/Gao_PhysIR-Splat_Physically_Consistent_Thermal_Infrared_Radiative_Transfer_in_3D_Gaussian_CVPR_2026_paper.html)
 
 <details>
 <summary>BibTeX</summary>
 
 ```bibtex
 @inproceedings{wang2025vggt,
-  author    = {Jianyuan Wang and Minghao Chen and Nikita Karaev and Andrea Vedaldi
-               and Christian Rupprecht and David Novotny},
+  author    = {Wang, Jianyuan and Chen, Minghao and Karaev, Nikita and Vedaldi, Andrea
+               and Rupprecht, Christian and Novotny, David},
   title     = {{VGGT}: Visual Geometry Grounded Transformer},
   booktitle = {Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition},
   pages     = {5294--5306},
@@ -54,40 +54,42 @@ For TI-NSD, cite the ECCV 2024 paper that introduced the dataset. For PhysIR-Spl
 }
 
 @inproceedings{keetha2026mapanything,
-  author    = {Nikhil Keetha and Norman Müller and Johannes Schönberger and Lorenzo Porzi
-               and Yuchen Zhang and Tobias Fischer and Arno Knapitsch and Duncan Zauss
-               and Ethan Weber and Nelson Antunes and Jonathon Luiten and Manuel Lopez-Antequera
-               and Samuel {Rota Bulò} and Christian Richardt and Deva Ramanan
-               and Sebastian Scherer and Peter Kontschieder},
+  author    = {Keetha, Nikhil and Müller, Norman and Schönberger, Johannes and Porzi, Lorenzo
+               and Zhang, Yuchen and Fischer, Tobias and Knapitsch, Arno and Zauss, Duncan
+               and Weber, Ethan and Antunes, Nelson and Luiten, Jonathon
+               and Lopez-Antequera, Manuel and Rota Bulò, Samuel and Richardt, Christian
+               and Ramanan, Deva and Scherer, Sebastian and Kontschieder, Peter},
   title     = {{MapAnything}: Universal Feed-Forward Metric {3D} Reconstruction},
-  booktitle = {International Conference on 3D Vision (3DV)},
+  booktitle = {2026 International Conference on 3D Vision (3DV)},
+  pages     = {499--509},
+  publisher = {IEEE},
   year      = {2026}
 }
 
-@misc{simeoni2025dinov3,
-  author        = {Oriane Siméoni and Huy V. Vo and Maximilian Seitzer and Federico Baldassarre
-                   and Maxime Oquab and Cijo Jose and Vasil Khalidov and Marc Szafraniec
-                   and Seungeun Yi and Michaël Ramamonjisoa and Francisco Massa and Daniel Haziza
-                   and Luca Wehrstedt and Jianyuan Wang and Timothée Darcet and Théo Moutakanni
-                   and Leonel Sentana and Claire Roberts and Andrea Vedaldi and Jamie Tolan
-                   and John Brandt and Camille Couprie and Julien Mairal and Hervé Jégou
-                   and Patrick Labatut and Piotr Bojanowski},
-  title         = {{DINOv3}},
-  archivePrefix = {arXiv},
-  eprint        = {2508.10104},
-  year          = {2025}
+@article{simeoni2026dinov3,
+  author    = {Siméoni, Oriane and Vo, Huy V. and Seitzer, Maximilian and Baldassarre, Federico
+               and Oquab, Maxime and Jose, Cijo and Khalidov, Vasil and Szafraniec, Marc
+               and Yi, Seung Eun and Ramamonjisoa, Michael and Massa, Francisco and Haziza, Daniel
+               and Wehrstedt, Luca and Wang, Jianyuan and Darcet, Timothée and Moutakanni, Théo
+               and Sentana, Leonel and Roberts, Claire and Vedaldi, Andrea and Tolan, Jamie
+               and Brandt, John and Couprie, Camille and Mairal, Julien and Jegou, Herve
+               and Labatut, Patrick and Bojanowski, Piotr},
+  title     = {{DINOv3}},
+  journal   = {Transactions on Machine Learning Research},
+  year      = {2026}
 }
 
 @inproceedings{chen2024thermal3dgs,
-  author    = {Qian Chen and Shihao Shu and Xiangzhi Bai},
+  author    = {Chen, Qian and Shu, Shihao and Bai, Xiangzhi},
   title     = {{Thermal3D-GS}: Physics-Induced {3D} Gaussians for Thermal Infrared Novel-View Synthesis},
-  booktitle = {European Conference on Computer Vision (ECCV)},
+  booktitle = {Computer Vision – ECCV 2024},
   pages     = {253--269},
+  publisher = {Springer Nature Switzerland},
   year      = {2024}
 }
 
 @inproceedings{gao2026physirsplat,
-  author    = {Jingyuan Gao and Yumeng Hu and Fei Gao and Mingjin Zhang},
+  author    = {Gao, Jingyuan and Hu, Yumeng and Gao, Fei and Zhang, Mingjin},
   title     = {{PhysIR-Splat}: Physically Consistent Thermal Infrared Radiative Transfer in {3D} Gaussian Splatting},
   booktitle = {Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition},
   pages     = {11818--11828},
