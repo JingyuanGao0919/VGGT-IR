@@ -1,0 +1,7 @@
+__pycache__/
+/runs/
+/weights/*
+!/weights/.gitkeep
+/tinsd/*
+!/tinsd/.gitkeep
+/tinsd-initializations.tar.gz
