@@ -5,8 +5,8 @@ VGGT-IR estimates camera poses, intrinsics, and scene geometry from multi-view t
 ## Downloads
 
 - **Model weights.** Save the checkpoint as `weights/vggtir.pt` to run inference on your own images. [Download weights](https://huggingface.co/jyGao0919/VGGT-IR/resolve/main/weights/vggtir.pt?download=true)
-- **TI-NSD initializations (optional).** Extract `tinsd-initializations.tar.gz` from the repository root with `tar -xzf tinsd-initializations.tar.gz`. Each scene's cameras and point cloud are in `tinsd/<scene>/sparse/0/`. The original images are available from the dataset authors. [Download initializations](https://github.com/JingyuanGao0919/VGGT-IR/releases/download/v1.0/tinsd-initializations.tar.gz) · [TI-NSD project](https://github.com/mzzcdf/Thermal3DGS)
-- [Download RGBT-Scenes initializations](https://github.com/JingyuanGao0919/VGGT-IR/releases/download/v1.1/rgbt-initializations.tar.gz) [5]
+- **TI-NSD initializations (optional).** Extract `tinsd-initializations.tar.gz` from the repository root with `tar -xzf tinsd-initializations.tar.gz`. Each scene's cameras and point cloud are in `tinsd/<scene>/sparse/0/`. The original images are available from the dataset authors [4]. [Download initializations](https://github.com/JingyuanGao0919/VGGT-IR/releases/download/v1.0/tinsd-initializations.tar.gz) · [TI-NSD project](https://github.com/mzzcdf/Thermal3DGS)
+- **RGBT-Scenes initializations (optional).** Extract `rgbt-initializations.tar.gz` from the repository root with `tar -xzf rgbt-initializations.tar.gz`. Each scene's cameras and point cloud are in `rgbt/<scene>/sparse/0/`, with Gaussian attributes in `rgbt/<scene>/`. The original images are available from the dataset authors [5]. [Download initializations](https://github.com/JingyuanGao0919/VGGT-IR/releases/download/v1.1/rgbt-initializations.tar.gz) · [RGBT-Scenes project](https://github.com/chen-hangyu/Thermal-Gaussian-main)
 
 ## Inference
 
