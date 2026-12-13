@@ -55,7 +55,7 @@ def schur_update(J, residual, camera_count, point_count):
     return dx
 
 
-def adjust_to_prior(rec, ref, ref_k, polish):
+def adjust_to_prior(rec, ref, ref_k, polish=False, *, predicted=False):
     ids = sorted(rec.reg_image_ids())
     poses = camera_poses(rec, [rec.image(i).name for i in ids])
     if not rec.num_points3D():
@@ -88,7 +88,10 @@ def adjust_to_prior(rec, ref, ref_k, polish):
     # Sigmas for orientation (radians), center (trajectory radii), focal (log), principal point (pixels).
     rot_sigma, center_sigma = np.deg2rad(0.1), 0.002
     intrinsic_sigma = np.array([0.002, 0.002, 0.5, 0.5])
-    if polish:
+    if predicted:
+        rot_sigma, center_sigma = np.deg2rad(1.5), 0.05
+        intrinsic_sigma = np.array([0.08, 0.08, 0.5, 0.5])
+    elif polish:
         rot_sigma, center_sigma = np.deg2rad(0.035), 0.0007
         intrinsic_sigma = np.array([0.0005, 0.0005, 0.15, 0.15])
     camera_sd = np.tile(np.r_[np.repeat(rot_sigma, 3), np.repeat(center_sigma, 3)], nc)
